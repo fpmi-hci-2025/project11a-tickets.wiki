@@ -9,7 +9,15 @@ Mock Server (для тестирования запросов):
 ---
 
 1. Регистрация пользователя
-<pre> curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/auth/register -H "accept: application/json" -H "Content-Type: application/json" -d '{ "email": "test@example.com", "password": "12345" }' </pre>
+<pre> 
+curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/auth/register 
+-H "accept: application/json" 
+-H "Content-Type: application/json" 
+-d '{ 
+ "email": "test@example.com", 
+ "password": "12345" 
+}' 
+</pre>
 
 Ответ (200):
 { "message": "Регистрация прошла успешно" }
@@ -21,7 +29,15 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 2. Авторизация пользователя
-<pre> curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/auth/login -H "accept: application/json" -H "Content-Type: application/json" -d '{ "email": "test@example.com", "password": "12345" }' </pre>
+<pre> 
+curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/auth/login 
+-H "accept: application/json" 
+-H "Content-Type: application/json" 
+-d '{
+ "email": "test@example.com", 
+ "password": "12345" 
+}' 
+</pre>
 
 Ответ (200):
 { "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9" }
@@ -36,7 +52,10 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 3. Поиск поездов
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/trains/search?from=Минск&to=Варшава -H "accept: application/json" </pre>
+<pre> 
+curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/trains/search?from=Минск&to=Варшава 
+-H "accept: application/json" 
+</pre>
 
 Ответ (200):
 [
@@ -51,7 +70,10 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 4. Информация о поезде
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/trains/1 -H "accept: application/json" </pre>
+<pre> 
+curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/trains/1 
+-H "accept: application/json" 
+</pre>
 
 Ответ (200):
 {
@@ -69,7 +91,17 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 5. Забронировать билет
-<pre> curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/orders -H "accept: application/json" -H "Content-Type: application/json" -d '{ "trainId": 1, "passenger": { "name": "Алекс Морозов", "age": 25 } }' </pre>
+<pre> 
+curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/orders 
+-H "accept: application/json" 
+-H "Content-Type: application/json" 
+-d '{
+ "trainId": 1,
+ "passenger": {
+   "name": "Алекс Морозов",
+   "age": 25
+  } 
+}' </pre>
 
 Ответ (200):
 {
@@ -88,7 +120,10 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 6. История заказов пользователя
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/orders -H "accept: application/json" </pre>
+<pre> 
+curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/orders 
+-H "accept: application/json" 
+</pre>
 
 Ответ (200):
 [
@@ -100,7 +135,10 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 7. Оплата билета
-<pre> curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/orders/1/pay -H "accept: application/json" </pre>
+<pre> 
+curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/orders/1/pay 
+-H "accept: application/json" 
+</pre>
 
 Ответ (200):
 { "message": "Payment successful" }
@@ -112,7 +150,10 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 8. Получить данные профиля
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/profile -H "accept: application/json" </pre>
+<pre> 
+curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/profile 
+-H "accept: application/json" 
+</pre>
 
 Ответ (200):
 {
@@ -125,7 +166,12 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 9. Обновить профиль
-<pre> curl -X PUT https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/profile -H "accept: application/json" -H "Content-Type: application/json" -d '{ "name": "Алекс Морозов", "phone": "+375291234567", "city": "Минск" }' </pre>
+<pre> 
+curl -X PUT https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/profile 
+-H "accept: application/json" 
+-H "Content-Type: application/json" 
+-d '{ "name": "Алекс Морозов", "phone": "+375291234567", "city": "Минск" }' 
+</pre>
 
 Ответ (200):
 { "message": "Profile updated" }
@@ -137,7 +183,10 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 10. Получить список акций
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/promotions -H "accept: application/json" </pre>
+<pre> 
+curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/promotions 
+-H "accept: application/json" 
+</pre>
 
 Ответ (200):
 [
@@ -157,7 +206,10 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 11. Получить список пассажиров
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/passengers -H "accept: application/json" </pre>
+<pre> 
+curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/passengers 
+-H "accept: application/json" 
+</pre>
 
 Ответ (200):
 [
@@ -169,7 +221,12 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 12. Добавить пассажира
-<pre> curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/passengers -H "accept: application/json" -H "Content-Type: application/json" -d '{ "name": "Ольга Иванова", "age": 28 }' </pre>
+<pre> 
+curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/passengers 
+-H "accept: application/json" 
+-H "Content-Type: application/json" 
+-d '{ "name": "Ольга Иванова", "age": 28 }' 
+</pre>
 
 Ответ (200):
 { "message": "Passenger added" }
@@ -181,7 +238,10 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 13. Получить список обращений
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/support/tickets -H "accept: application/json" </pre>
+<pre> 
+curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/support/tickets 
+-H "accept: application/json" 
+</pre>
 
 Ответ (200):
 [
@@ -195,7 +255,14 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 14. Создать обращение
-<pre> curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/support/tickets -H "accept: application/json" -H "Content-Type: application/json" -d '{ "message": "Не удаётся оплатить билет" }' </pre>
+<pre> 
+curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/support/tickets 
+-H "accept: application/json" 
+-H "Content-Type: application/json" 
+-d '{ 
+ "message": "Не удаётся оплатить билет" 
+}' 
+</pre>
 
 Ответ (200):
 { "message": "Ticket created" }
@@ -207,7 +274,10 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 15. Получить список всех поездов (админ)
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/flights -H "accept: application/json" </pre>
+<pre> 
+curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/flights 
+-H "accept: application/json" 
+</pre>
 
 Ответ (200):
 [
@@ -219,7 +289,12 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 16. Добавить новый поезд (админ)
-<pre> curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/flights -H "accept: application/json" -H "Content-Type: application/json" -d '{ "from": "Минск", "to": "Вильнюс", "time": "15:30", "price": 70 }' </pre>
+<pre> 
+curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/flights 
+-H "accept: application/json" 
+-H "Content-Type: application/json" 
+-d '{ "from": "Минск", "to": "Вильнюс", "time": "15:30", "price": 70 }' 
+</pre>
 
 Ответ (200):
 { "message": "Train added" }
@@ -243,7 +318,10 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 18. Удалить поезд (админ)
-<pre> curl -X DELETE https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/flights/1 -H "accept: application/json" </pre>
+<pre> 
+curl -X DELETE https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/flights/1 
+-H "accept: application/json" 
+</pre>
 
 Ответ (200):
 { "message": "Train deleted" }
@@ -255,7 +333,9 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 19. Получить статистику обращений (админ)
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/support/statistics -H "accept: application/json" </pre>
+<pre> 
+curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/support/statistics 
+-H "accept: application/json" </pre>
 
 Ответ (200):
 {
@@ -268,7 +348,9 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 20. Получить все акции (админ)
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/promotions -H "accept: application/json" </pre>
+<pre> 
+curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/promotions 
+-H "accept: application/json" </pre>
 
 Ответ (200):
 [
@@ -279,7 +361,10 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 21. Добавить акцию (админ)
-<pre> curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/promotions -H "accept: application/json" -H "Content-Type: application/json" -d '{ "title": "Скидка 15% на утренние рейсы", "description": "Действует до конца месяца" }' </pre>
+<pre> 
+curl -X POST https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/promotions 
+-H "accept: application/json" 
+-H "Content-Type: application/json" -d '{ "title": "Скидка 15% на утренние рейсы", "description": "Действует до конца месяца" }' </pre>
 
 Ответ (200):
 { "message": "Promotion added" }
@@ -291,7 +376,11 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 22. Обновить акцию (админ)
-<pre> curl -X PUT https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/promotions/1 -H "accept: application/json" -H "Content-Type: application/json" -d '{ "description": "Обновлено: действует до декабря" }' </pre>
+<pre> 
+curl -X PUT https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/promotions/1 
+-H "accept: application/json" 
+-H "Content-Type: application/json" 
+-d '{ "description": "Обновлено: действует до декабря" }' </pre>
 
 Ответ (200):
 { "message": "Promotion updated" }
@@ -303,7 +392,8 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 23. Удалить акцию (админ)
-<pre> curl -X DELETE https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/promotions/1 -H "accept: application/json" </pre>
+<pre> curl -X DELETE https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/promotions/1 
+-H "accept: application/json" </pre>
 
 Ответ (200):
 { "message": "Promotion deleted" }
@@ -315,7 +405,8 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 24. Получить список пользователей (админ)
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/users -H "accept: application/json" </pre>
+<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/users 
+-H "accept: application/json" </pre>
 
 Ответ (200):
 [
@@ -329,7 +420,8 @@ Mock Server (для тестирования запросов):
 { "error": "Internal server error" }
 
 25. Получить бизнес-статистику (админ)
-<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/statistics -H "accept: application/json" </pre>
+<pre> curl -X GET https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/api/admin/statistics 
+-H "accept: application/json" </pre>
 
 Ответ (200):
 {
