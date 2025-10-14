@@ -10,7 +10,7 @@ Mock Server (для тестирования запросов):
 
 1. Регистрация пользователя
 
-Запрос:
+<pre>
 ```curl -X POST 
 https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/auth/register 
 -H "accept: application/json" 
@@ -18,7 +18,8 @@ https://virtserver.swaggerhub.com/IRINAMACIAKA_1/Train_Booking_API/1.0.0/auth/re
 -d '{
   "email": "test@example.com",
   "password": "12345"
-}'```
+}'
+</pre>
 
 
 Ответ (200):
